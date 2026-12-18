@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: photo-video-sharing-api-backend
+  namespace: opsforge
+spec:
+  selector:
+    app: photo-video-sharing-api-backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: photo-video-sharing-api-frontend
+  namespace: opsforge
+spec:
+  selector:
+    app: photo-video-sharing-api-frontend
+  ports:
+    - port: 80
+      targetPort: 80

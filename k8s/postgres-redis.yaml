@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: photo-video-sharing-api-postgres
+  namespace: opsforge
+spec:
+  serviceName: photo-video-sharing-api-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: photo-video-sharing-api-postgres
+  template:
+    metadata:
+      labels:
+        app: photo-video-sharing-api-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          envFrom:
+            - secretRef:
+                name: photo-video-sharing-api-secret
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: photo-video-sharing-api-redis
+  namespace: opsforge
+spec:
+  selector:
+    matchLabels:
+      app: photo-video-sharing-api-redis
+  template:
+    metadata:
+      labels:
+        app: photo-video-sharing-api-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine

@@ -1,0 +1,8 @@
+namespace: opsforge
+frontend:
+  image: ghcr.io/BIRAJ49/photo-video-sharing-api-frontend:latest
+backend:
+  image: ghcr.io/BIRAJ49/photo-video-sharing-api-backend:latest
+replicaCount: 2
+ingress:
+  host: photo-video-sharing-api.local
